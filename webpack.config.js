@@ -4,7 +4,7 @@ const SRC_DIR = path.join(__dirname, '/client/src');
 const DIST_DIR = path.join(__dirname, '/client/dist');
 
 module.exports = {
-  entry: [`${SRC_DIR}/app.jsx`],
+  entry: [`${SRC_DIR}/App.jsx`],
   output: {
     filename: 'bundle.js',
     path: DIST_DIR,
@@ -20,6 +20,7 @@ module.exports = {
             loader: 'babel-loader',
             options: {
               cacheDirectory: true,
+              presets: ['@babel/preset-env', '@babel/preset-react'],
             },
           },
         ],
@@ -32,7 +33,9 @@ module.exports = {
           {
             loader: 'css-loader',
             options: {
-              modules: true,
+              modules: {
+                namedExport: false,
+              },
               importLoaders: 1,
               // sourceMap: true
               // localIdentName: '[local]--[hash:base64:4]'
@@ -43,6 +46,6 @@ module.exports = {
     ],
   },
   resolve: {
-    extensions: ['*', '.js', '.jsx'],
+    extensions: ['.js', '.jsx'],
   },
 };
